@@ -1,0 +1,35 @@
+{
+  "protocol": "jei-v16-unified-single-jpeg",
+  "mode": "full",
+  "model": "cnndet",
+  "datasets": [
+    "itwsm",
+    "sdxl",
+    "flux",
+    "r3gan"
+  ],
+  "conditions": [
+    "clean",
+    "jpeg90",
+    "jpeg75",
+    "jpeg50",
+    "jpeg30",
+    "resize50"
+  ],
+  "repo_commit": "ea0b5622365e3a9cd31d1b54b6b5971131a839ab",
+  "weight_file": "blur_jpg_prob0.5.pth",
+  "weight_sha256": "3533f3e58a3b82215f21197f2faf4e99b911ec42a4a6e2d7823e04d5f3fd245a",
+  "runner_sha256": "46e02cc0d9e12097ff7e8fbbcf66e06cb42d2f9b7084e9c2684668d5a9a2905f",
+  "exporter_sha256": null,
+  "selections": {
+    "itwsm": "a01fe65a241173711f0b73d5e44f791c13ef7bc811a7a6a84250dd8feb3ece80",
+    "sdxl": "ea001a57842fce5e49ece4918e95a7c43f72fe6efe4a50c71a5123a8e34e0be1",
+    "flux": "8d0d05861da809f6eb14f2395e331371d97771d631a72dee1f8c9c973221d73f",
+    "r3gan": "81a899c8f624a65b2cc5bf32eff1f1e2227e8d4016f4ad7de91811ce646de8be"
+  },
+  "image_protocol": "RGB; one Pillow JPEG encode/decode at quality Q (default subsampling); resize50 = bicubic half size then restore original size",
+  "model_protocol": "resize undersized axes to >=224; center crop 224; ImageNet normalization; CUDA autocast",
+  "pillow": "10.4.0",
+  "torch": "2.14.1+cu132",
+  "torchvision": "0.29.1+cu132"
+}

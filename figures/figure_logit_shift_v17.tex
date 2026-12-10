@@ -1,0 +1,82 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{colReal}{HTML}{1F77B4}
+\definecolor{colGen}{HTML}{D62728}
+\definecolor{colCleanT}{HTML}{2CA02C}
+\definecolor{colJpegT}{HTML}{E67E22}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=2 by 1,
+        horizontal sep=1.65cm,
+    },
+    width=7.4cm,
+    height=5.0cm,
+    ymin=0,
+    xticklabel style={font=\footnotesize},
+    yticklabel style={font=\footnotesize},
+    title style={font=\small\bfseries, at={(0.5,1.09)}, anchor=south},
+    label style={font=\small},
+    ymajorgrids=true,
+    xmajorgrids=true,
+    grid style={dotted, gray!45},
+    axis lines*=left,
+    every axis plot/.append style={line width=1.25pt},
+]
+
+\nextgroupplot[
+    title={(a) DEAR-c on R3GAN (translation)},
+    xlabel={Logit score},
+    ylabel={Empirical density},
+    xmin=-2.8, xmax=3.2,
+    ymax=0.92,
+    ytick={0,0.2,0.4,0.6,0.8},
+    legend to name=logitshiftleg,
+    legend columns=4,
+    legend style={draw=none, font=\footnotesize, /tikz/every even column/.append style={column sep=10pt}},
+]
+\addplot[color=colReal, dashed] table[x=x, y=real_clean, col sep=comma]{v17_fig3_kde_dear.csv};
+\addlegendentry{Real (clean)}
+\addplot[color=colGen, dashed] table[x=x, y=gen_clean, col sep=comma]{v17_fig3_kde_dear.csv};
+\addlegendentry{Gen.\ (clean)}
+\addplot[color=colReal, solid] table[x=x, y=real_jpeg50, col sep=comma]{v17_fig3_kde_dear.csv};
+\addlegendentry{Real (JPEG50)}
+\addplot[color=colGen, solid] table[x=x, y=gen_jpeg50, col sep=comma]{v17_fig3_kde_dear.csv};
+\addlegendentry{Gen.\ (JPEG50)}
+
+\draw[color=colCleanT, dotted, line width=1.35pt] (axis cs:0.0709,0) -- (axis cs:0.0709,0.83);
+\node[font=\footnotesize, text=colCleanT, anchor=south] at (axis cs:0.0709,0.83) {$t_{\mathrm{clean}}$};
+\draw[color=colJpegT, dotted, line width=1.35pt] (axis cs:1.6046,0) -- (axis cs:1.6046,0.83);
+\node[font=\footnotesize, text=colJpegT, anchor=south] at (axis cs:1.6046,0.83) {$t_{\mathrm{JPEG50}}$};
+
+\nextgroupplot[
+    title={(b) SPAI on R3GAN (collapse)},
+    xlabel={Pre-sigmoid logit score},
+    xmin=-25, xmax=65,
+    ymax=0.112,
+    ytick={0,0.02,0.04,0.06,0.08,0.10},
+    scaled y ticks=base 10:2,
+    every y tick scale label/.style={at={(rel axis cs:0.0,1.02)}, anchor=south west, font=\footnotesize},
+]
+\addplot[color=colReal, dashed] table[x=x, y=real_clean, col sep=comma]{v17_fig3_kde_spai.csv};
+\addplot[color=colGen, dashed] table[x=x, y=gen_clean, col sep=comma]{v17_fig3_kde_spai.csv};
+\addplot[color=colReal, solid] table[x=x, y=real_jpeg50, col sep=comma]{v17_fig3_kde_spai.csv};
+\addplot[color=colGen, solid] table[x=x, y=gen_jpeg50, col sep=comma]{v17_fig3_kde_spai.csv};
+
+\draw[color=colJpegT, dotted, line width=1.35pt] (axis cs:15.5201,0) -- (axis cs:15.5201,0.100);
+\node[font=\footnotesize, text=colJpegT, anchor=south] at (axis cs:15.5201,0.100) {$t_{\mathrm{JPEG50}}$};
+\draw[color=colCleanT, dotted, line width=1.35pt] (axis cs:37.0128,0) -- (axis cs:37.0128,0.100);
+\node[font=\footnotesize, text=colCleanT, anchor=south] at (axis cs:37.0128,0.100) {$t_{\mathrm{clean}}$};
+
+\end{groupplot}
+\node[anchor=north] at ($(group c1r1.south)!0.5!(group c2r1.south) + (0,-1.05cm)$) {\ref{logitshiftleg}};
+\end{tikzpicture}
+\end{document}

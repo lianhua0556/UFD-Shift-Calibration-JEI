@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+.DS_Store
+Thumbs.db
+.env
+*.pth
+*.pt
+*.ckpt

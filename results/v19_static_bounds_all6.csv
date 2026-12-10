@@ -1,0 +1,9 @@
+dataset,model,threshold_role,binding_condition,t_star_all6,max_heldout_fpr_pct,n_gen,tpr_clean_pct,tp_clean,tpr_jpeg90_pct,tp_jpeg90,tpr_jpeg75_pct,tp_jpeg75,tpr_jpeg50_pct,tp_jpeg50,tpr_jpeg30_pct,tp_jpeg30,tpr_resize50_pct,tp_resize50
+R3GAN,dear,empirical_heldout_upper_bound,jpeg30,1.6829,4.98,4500,0.42,19,2.71,122,20.27,912,26.40,1188,26.71,1202,4.22,190
+R3GAN,spai,empirical_heldout_upper_bound,clean,36.9856,4.98,4500,72.16,3247,45.33,2040,11.29,508,0.24,11,0.02,1,56.87,2559
+SDXL,dear,empirical_heldout_upper_bound,jpeg30,1.5407,5.00,1000,98.80,988,36.80,368,10.70,107,2.10,21,0.40,4,52.70,527
+SDXL,spai,empirical_heldout_upper_bound,clean,34.3269,5.00,1000,3.40,34,1.60,16,0.10,1,0.00,0,0.00,0,15.10,151
+FLUX,dear,empirical_heldout_upper_bound,jpeg50,1.5774,5.00,1000,88.60,886,13.20,132,3.40,34,0.40,4,0.00,0,0.70,7
+FLUX,spai,empirical_heldout_upper_bound,clean,38.0602,5.00,1000,0.10,1,0.00,0,0.00,0,0.00,0,0.00,0,1.00,10
+ITW-SM,dear,empirical_heldout_upper_bound,jpeg30,0.2146,5.00,1000,73.30,733,74.10,741,69.70,697,74.70,747,66.50,665,23.80,238
+ITW-SM,spai,empirical_heldout_upper_bound,resize50,19.2057,5.00,1000,6.80,68,6.40,64,3.30,33,1.00,10,0.30,3,17.40,174

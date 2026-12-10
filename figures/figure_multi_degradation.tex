@@ -1,0 +1,128 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{colDear}{HTML}{1F77B4}
+\definecolor{colSpai}{HTML}{D62728}
+\definecolor{colCnn}{HTML}{2CA02C}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=2 by 2,
+        horizontal sep=1.55cm,
+        vertical sep=1.35cm,
+    },
+    width=7.4cm,
+    height=4.8cm,
+    xmin=-0.4, xmax=5.9,
+    xtick={0,1,2,3,4,5.4},
+    xticklabels={Clean, Q90, Q75, Q50, Q30, Resize50},
+    xticklabel style={font=\footnotesize},
+    yticklabel style={font=\footnotesize},
+    title style={font=\small\bfseries, at={(0,1.03)}, anchor=south west},
+    label style={font=\small},
+    ymajorgrids=true,
+    grid style={dotted, gray!55},
+    axis lines*=left,
+    every axis plot/.append style={line width=1.25pt, mark size=2.3pt},
+]
+
+% (a) R3GAN AUROC
+\nextgroupplot[
+    title={(a) R3GAN (4,500/class): Ranking (AUROC)},
+    ylabel={Pooled AUROC},
+    ymin=0.42, ymax=1.02,
+    ytick={0.5,0.6,0.7,0.8,0.9,1.0},
+    legend to name=multileg,
+    legend columns=4,
+    legend style={draw=none, font=\small, /tikz/every even column/.append style={column sep=10pt}},
+]
+\draw[dotted, gray!80, line width=0.8pt] (axis cs:-0.4,0.5) -- (axis cs:5.9,0.5);
+\draw[dashed, gray!60, line width=0.8pt] (axis cs:4.7,0.42) -- (axis cs:4.7,1.02);
+
+\addplot[color=colDear, mark=*] coordinates {(0,0.8765) (1,0.8964) (2,0.8960) (3,0.8830) (4,0.8708)};
+\addlegendentry{DEAR-c}
+\addplot[color=colDear, mark=*, only marks, forget plot] coordinates {(5.4,0.8818)};
+
+\addplot[color=colSpai, mark=square*] coordinates {(0,0.9568) (1,0.9264) (2,0.9007) (3,0.8347) (4,0.7415)};
+\addlegendentry{SPAI}
+\addplot[color=colSpai, mark=square*, only marks, forget plot] coordinates {(5.4,0.9385)};
+
+\addplot[color=colCnn, mark=triangle*] coordinates {(0,0.6635) (1,0.6059) (2,0.5904) (3,0.5662) (4,0.5254)};
+\addlegendentry{CNNDetection}
+\addplot[color=colCnn, mark=triangle*, only marks, forget plot] coordinates {(5.4,0.6821)};
+
+\addlegendimage{dashed, black!70, line width=0.9pt}
+\addlegendentry{5\% target FPR}
+
+% (b) ITW-SM AUROC
+\nextgroupplot[
+    title={(b) ITW-SM (1,000/class): Ranking (AUROC)},
+    ymin=0.42, ymax=1.02,
+    ytick={0.5,0.6,0.7,0.8,0.9,1.0},
+]
+\draw[dotted, gray!80, line width=0.8pt] (axis cs:-0.4,0.5) -- (axis cs:5.9,0.5);
+\draw[dashed, gray!60, line width=0.8pt] (axis cs:4.7,0.42) -- (axis cs:4.7,1.02);
+
+\addplot[color=colDear, mark=*] coordinates {(0,0.9333) (1,0.9347) (2,0.9126) (3,0.9068) (4,0.8928)};
+\addplot[color=colDear, mark=*, only marks] coordinates {(5.4,0.7179)};
+\node[font=\scriptsize\bfseries, text=colDear, anchor=south] at (axis cs:5.4,0.735) {0.718};
+
+\addplot[color=colSpai, mark=square*] coordinates {(0,0.7267) (1,0.7209) (2,0.6675) (3,0.6666) (4,0.6571)};
+\addplot[color=colSpai, mark=square*, only marks] coordinates {(5.4,0.6916)};
+
+\addplot[color=colCnn, mark=triangle*] coordinates {(0,0.4898) (1,0.4874) (2,0.4893) (3,0.4794) (4,0.4808)};
+\addplot[color=colCnn, mark=triangle*, only marks] coordinates {(5.4,0.4774)};
+
+% (c) R3GAN Clean-calibrated 5% FPR
+\nextgroupplot[
+    title={(c) R3GAN: Clean-threshold FPR},
+    ylabel={Held-out FPR (\%)},
+    xlabel={Input degradation},
+    ymin=-4, ymax=56,
+    ytick={0,10,20,30,40,50},
+]
+\draw[dashed, black!70, line width=0.9pt] (axis cs:-0.4,5) -- (axis cs:5.9,5);
+\draw[dashed, gray!60, line width=0.8pt] (axis cs:4.7,-4) -- (axis cs:4.7,56);
+
+\addplot[color=colDear, mark=*] coordinates {(0,4.67) (1,20.04) (2,35.42) (3,45.69) (4,50.04)};
+\addplot[color=colDear, mark=*, only marks] coordinates {(5.4,24.53)};
+\node[font=\scriptsize\bfseries, text=colDear, anchor=south east] at (axis cs:4.1,50.5) {50.0\%};
+
+\addplot[color=colSpai, mark=square*] coordinates {(0,4.93) (1,3.96) (2,0.71) (3,0.00) (4,0.00)};
+\addplot[color=colSpai, mark=square*, only marks] coordinates {(5.4,3.42)};
+\node[font=\scriptsize\bfseries, text=colSpai, anchor=west] at (axis cs:4.08,0.0) {0.0\%};
+
+\addplot[color=colCnn, mark=triangle*] coordinates {(0,4.98) (1,3.56) (2,3.64) (3,6.22) (4,12.31)};
+\addplot[color=colCnn, mark=triangle*, only marks] coordinates {(5.4,8.27)};
+
+% (d) ITW-SM Clean-calibrated 5% FPR
+\nextgroupplot[
+    title={(d) ITW-SM: Clean-threshold FPR},
+    xlabel={Input degradation},
+    ymin=-1, ymax=23,
+    ytick={0,5,10,15,20},
+]
+\draw[dashed, black!70, line width=0.9pt] (axis cs:-0.4,5) -- (axis cs:5.9,5);
+\draw[dashed, gray!60, line width=0.8pt] (axis cs:4.7,-1) -- (axis cs:4.7,23);
+
+\addplot[color=colDear, mark=*] coordinates {(0,5.00) (1,5.20) (2,5.60) (3,9.80) (4,9.20)};
+\addplot[color=colDear, mark=*, only marks] coordinates {(5.4,3.20)};
+
+\addplot[color=colSpai, mark=square*] coordinates {(0,5.00) (1,4.60) (2,2.80) (3,2.80) (4,1.40)};
+\addplot[color=colSpai, mark=square*, only marks] coordinates {(5.4,19.00)};
+\node[font=\scriptsize\bfseries, text=colSpai, anchor=south] at (axis cs:5.4,19.6) {19.0\%};
+
+\addplot[color=colCnn, mark=triangle*] coordinates {(0,4.40) (1,4.20) (2,5.40) (3,8.40) (4,13.60)};
+\addplot[color=colCnn, mark=triangle*, only marks] coordinates {(5.4,6.20)};
+
+\end{groupplot}
+
+\node[anchor=south] at ($(group c1r1.north)!0.5!(group c2r1.north) + (0,0.75cm)$) {\ref{multileg}};
+\end{tikzpicture}
+\end{document}

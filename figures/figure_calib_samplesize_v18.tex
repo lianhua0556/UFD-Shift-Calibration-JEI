@@ -1,0 +1,129 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots,fillbetween}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{colDear}{HTML}{1F77B4}
+\definecolor{colSpai}{HTML}{D95F02}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=2 by 1,
+        horizontal sep=1.75cm,
+    },
+    width=7.4cm,
+    height=5.0cm,
+    xmin=-0.35, xmax=5.35,
+    xtick={0,1,2,3,4,5},
+    xticklabels={50, 100, 250, 500, 1000, 2250},
+    xlabel={Calibration real images ($n_{\mathrm{cal}}$)},
+    xticklabel style={font=\footnotesize},
+    yticklabel style={font=\footnotesize},
+    title style={font=\small\bfseries, at={(0.5,1.03)}, anchor=south},
+    label style={font=\small},
+    ymajorgrids=true,
+    grid style={dotted, gray!55},
+    axis lines*=left,
+    every axis plot/.append style={line width=1.2pt, mark size=2.2pt},
+]
+
+% (a) Held-out FPR stability (R3GAN JPEG50, 500 splits)
+\nextgroupplot[
+    title={(a) Held-out FPR (R3GAN JPEG50)},
+    ylabel={Held-out FPR (\%)},
+    ymin=0, ymax=14.2,
+    ytick={0,2.5,5,7.5,10,12.5},
+    legend to name=calibleg,
+    legend columns=3,
+    legend cell align=left,
+    legend style={draw=none, font=\footnotesize, /tikz/every even column/.append style={column sep=12pt}},
+]
+% 5th-95th bands (DEAR-c naive empirical outer gray-blue, DEAR-c conformal shaded blue)
+\addplot[name path=dearemp_lo, draw=none, forget plot] coordinates {(0,1.80) (1,2.73) (2,3.34) (3,3.42) (4,3.86) (5,3.91)};
+\addplot[name path=dearemp_hi, draw=none, forget plot] coordinates {(0,12.55) (1,10.23) (2,7.72) (3,6.88) (4,6.46) (5,6.13)};
+\addplot[gray!28, opacity=0.55, forget plot] fill between[of=dearemp_lo and dearemp_hi];
+
+\addplot[name path=dearconf_lo, draw=none, forget plot] coordinates {(0,0.76) (1,1.97) (2,2.99) (3,3.27) (4,3.80) (5,3.91)};
+\addplot[name path=dearconf_hi, draw=none, forget plot] coordinates {(0,9.40) (1,8.82) (2,7.30) (3,6.55) (4,6.34) (5,6.05)};
+\addplot[colDear!24, opacity=0.70, forget plot] fill between[of=dearconf_lo and dearconf_hi];
+
+% 5% target line
+\addplot[black!65, dotted, line width=1.0pt, mark=none] coordinates {(-0.35,5) (5.35,5)};
+\addlegendentry{5\% target FPR}
+
+% DEAR-c naive empirical mean
+\addplot[colDear, dashed, mark=o, mark options={fill=white, solid}] coordinates {
+    (0,6.05) (1,5.98) (2,5.27) (3,5.14) (4,5.05) (5,5.03)
+};
+\addlegendentry{DEAR-c naive emp.}
+
+% DEAR-c split-conformal mean
+\addplot[colDear, solid, mark=*, mark options={solid}] coordinates {
+    (0,4.05) (1,4.95) (2,4.86) (3,4.94) (4,4.96) (5,4.99)
+};
+\addlegendentry{DEAR-c split-conformal}
+
+% SPAI naive empirical mean
+\addplot[colSpai, dashed, mark=square, mark options={fill=white, solid}] coordinates {
+    (0,6.05) (1,5.98) (2,5.29) (3,5.19) (4,5.13) (5,5.00)
+};
+\addlegendentry{SPAI naive emp.}
+
+% SPAI split-conformal mean
+\addplot[colSpai, solid, mark=square*, mark options={solid}] coordinates {
+    (0,4.07) (1,4.98) (2,4.89) (3,4.99) (4,5.02) (5,4.96)
+};
+\addlegendentry{SPAI split-conformal}
+
+% Dummy legend entry for shaded bands
+\addlegendimage{area legend, fill=colDear!24, draw=colDear!50}
+\addlegendentry{5th--95th pct.\ (DEAR-c conf.; gray = emp.)}
+
+% Subtle annotations for n=50 p95
+\node[font=\scriptsize, text=black!65, anchor=west] at (axis cs:0.25,12.8) {emp.\ p95: 12.6\%};
+\node[font=\scriptsize, text=colDear!85!black, anchor=west] at (axis cs:0.25,9.75) {conf.\ p95: 9.4\%};
+
+% (b) Held-out TPR stability (R3GAN JPEG50, 500 splits)
+\nextgroupplot[
+    title={(b) Held-out TPR (R3GAN JPEG50)},
+    ylabel={Held-out TPR (\%)},
+    ymin=4, ymax=63,
+    ytick={10,20,30,40,50,60},
+]
+% 5th-95th bands for DEAR-c conformal and SPAI conformal
+\addplot[name path=dtpr_lo, draw=none, forget plot] coordinates {(0,7.89) (1,16.17) (2,22.07) (3,23.83) (4,26.89) (5,28.64)};
+\addplot[name path=dtpr_hi, draw=none, forget plot] coordinates {(0,48.33) (1,46.38) (2,40.00) (3,37.22) (4,35.96) (5,33.87)};
+\addplot[colDear!20, opacity=0.70, forget plot] fill between[of=dtpr_lo and dtpr_hi];
+
+\addplot[name path=stpr_lo, draw=none, forget plot] coordinates {(0,8.76) (1,16.04) (2,18.31) (3,22.34) (4,24.89) (5,26.41)};
+\addplot[name path=stpr_hi, draw=none, forget plot] coordinates {(0,45.22) (1,47.05) (2,40.67) (3,37.98) (4,34.53) (5,31.18)};
+\addplot[colSpai!16, opacity=0.55, forget plot] fill between[of=stpr_lo and stpr_hi];
+
+% DEAR-c naive empirical TPR mean
+\addplot[colDear, dashed, mark=o, mark options={fill=white, solid}] coordinates {
+    (0,34.47) (1,34.93) (2,32.39) (3,32.05) (4,31.91) (5,32.03)
+};
+% DEAR-c split-conformal TPR mean
+\addplot[colDear, solid, mark=*, mark options={solid}] coordinates {
+    (0,25.36) (1,30.39) (2,30.51) (3,31.09) (4,31.48) (5,31.84)
+};
+% SPAI naive empirical TPR mean
+\addplot[colSpai, dashed, mark=square, mark options={fill=white, solid}] coordinates {
+    (0,33.18) (1,33.35) (2,30.39) (3,29.91) (4,29.36) (5,28.63)
+};
+% SPAI split-conformal TPR mean
+\addplot[colSpai, solid, mark=square*, mark options={solid}] coordinates {
+    (0,24.43) (1,28.75) (2,28.49) (3,28.95) (4,28.85) (5,28.43)
+};
+
+\node[font=\scriptsize, text=colDear!85!black, anchor=center] at (axis cs:2.5,54.5) {$n_{\mathrm{cal}}=50$ DEAR-c: 25.4\% conf.\ vs.\ 34.5\% emp.};
+\end{groupplot}
+
+\node[anchor=north] at ($(group c1r1.south)!0.5!(group c2r1.south) + (0,-1.05cm)$) {\pgfplotslegendfromname{calibleg}};
+\end{tikzpicture}
+\end{document}
