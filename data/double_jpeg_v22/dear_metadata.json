@@ -1,0 +1,59 @@
+{
+  "protocol": "jei-v22-controlled-single-vs-double-jpeg",
+  "mode": "full",
+  "model": "dear",
+  "datasets": [
+    "sdxl",
+    "flux",
+    "r3gan"
+  ],
+  "conditions": [
+    "c0_clean_png",
+    "c1_jpg50",
+    "c2_jpg30",
+    "c3_jpg85_jpg50",
+    "c4_jpg75_jpg50",
+    "c5_jpg85_jpg30",
+    "c6_jpg75_jpg30"
+  ],
+  "condition_passes": {
+    "c0_clean_png": [],
+    "c1_jpg50": [
+      50
+    ],
+    "c2_jpg30": [
+      30
+    ],
+    "c3_jpg85_jpg50": [
+      85,
+      50
+    ],
+    "c4_jpg75_jpg50": [
+      75,
+      50
+    ],
+    "c5_jpg85_jpg30": [
+      85,
+      30
+    ],
+    "c6_jpg75_jpg30": [
+      75,
+      30
+    ]
+  },
+  "repo_commit": "5e0dc665eee24b632c03be09a27a05319abc9e7f",
+  "weight_file": "dear_c_model_best.pth",
+  "weight_sha256": "c8fa321d0cac86d36def6508f787f65bf22420d4648722956ad00375a347c7bc",
+  "runner_sha256": "b2e44f9522c73fbbe845db0fa8d2e6458a8ee1f129753ffb9a24b2af40f7fbd6",
+  "exporter_sha256": null,
+  "selections": {
+    "sdxl": "ea001a57842fce5e49ece4918e95a7c43f72fe6efe4a50c71a5123a8e34e0be1",
+    "flux": "8d0d05861da809f6eb14f2395e331371d97771d631a72dee1f8c9c973221d73f",
+    "r3gan": "81a899c8f624a65b2cc5bf32eff1f1e2227e8d4016f4ad7de91811ce646de8be"
+  },
+  "image_protocol": "Native-PNG subset only; RGB decoded; fixed resolution; fixed Pillow libjpeg encoder and default 4:2:0 chroma subsampling across all 7 conditions (C0-C6)",
+  "model_protocol": "after corruption bicubic cap 4MP, floor dimensions; ImageNet normalization; predict(), float32",
+  "pillow": "10.4.0",
+  "torch": "2.14.1+cu132",
+  "torchvision": "0.29.1+cu132"
+}

@@ -1,0 +1,258 @@
+{
+  "protocol": "jei-v22-controlled-single-vs-double-jpeg",
+  "smoke": false,
+  "files": [
+    {
+      "file": "dear_sdxl_c0_clean_png.csv",
+      "sha256": "d1d1583c7e9bcffca0c54fa084b653efba0a8b458e8eaf8d2a1db2f865ce7b9b",
+      "rows": 1253,
+      "auroc": 1.0
+    },
+    {
+      "file": "dear_sdxl_c1_jpg50.csv",
+      "sha256": "a4d8bf1c6d514769cc1d8c4905a1bb04b71fa6c20c4aae9ce862036dfb930f18",
+      "rows": 1253,
+      "auroc": 0.9860671936758894
+    },
+    {
+      "file": "dear_sdxl_c2_jpg30.csv",
+      "sha256": "648bef0de1e7de7c1fe1826e7b617abbcdc0626b8a34fddbc9e896383febdaed",
+      "rows": 1253,
+      "auroc": 0.899090909090909
+    },
+    {
+      "file": "dear_sdxl_c3_jpg85_jpg50.csv",
+      "sha256": "cc2032c45908e2ed740401dc8389493f020a51dbc5a1aa3e7c5ec0f1a9606d0b",
+      "rows": 1253,
+      "auroc": 0.9891383399209486
+    },
+    {
+      "file": "dear_sdxl_c4_jpg75_jpg50.csv",
+      "sha256": "a0ebe878ca701ffc4c71fc64634770b24f279fa338ead956793d1d3dcfe24a2c",
+      "rows": 1253,
+      "auroc": 0.9913517786561264
+    },
+    {
+      "file": "dear_sdxl_c5_jpg85_jpg30.csv",
+      "sha256": "a9010b677cd1b88d61f6b26cca9bc1d63d6c07ac45f7ea4d737c571802cecb23",
+      "rows": 1253,
+      "auroc": 0.9123201581027668
+    },
+    {
+      "file": "dear_sdxl_c6_jpg75_jpg30.csv",
+      "sha256": "6e18de9abcb7cc6024ba8af22862ab6480ad3fa4e078ae4a2e249faff244a490",
+      "rows": 1253,
+      "auroc": 0.9194782608695652
+    },
+    {
+      "file": "dear_flux_c0_clean_png.csv",
+      "sha256": "d415d5e299b5ae74bd8244f877183deb908e328a5b1245d77f05d1fc3ad0c7a2",
+      "rows": 1343,
+      "auroc": 1.0
+    },
+    {
+      "file": "dear_flux_c1_jpg50.csv",
+      "sha256": "32a5d1e7d7baf8efe0a23b81c315dd3a96c3ed61d128ae9077bc862c5c68fb02",
+      "rows": 1343,
+      "auroc": 0.9564577259475219
+    },
+    {
+      "file": "dear_flux_c2_jpg30.csv",
+      "sha256": "dcd0f13f93e20bed865dacc5719c7316df73b1ffb3698b891b08561f9dce5bcc",
+      "rows": 1343,
+      "auroc": 0.861868804664723
+    },
+    {
+      "file": "dear_flux_c3_jpg85_jpg50.csv",
+      "sha256": "2671ccad3daa49c8b2406f49285b2b07c0c5c2b788415f212b421e7e1d17281f",
+      "rows": 1343,
+      "auroc": 0.9622740524781341
+    },
+    {
+      "file": "dear_flux_c4_jpg75_jpg50.csv",
+      "sha256": "c55bee848ec96fd368787a6bf28bb4f5c54cd023c141ab69ce4d491bc8be799a",
+      "rows": 1343,
+      "auroc": 0.9688542274052478
+    },
+    {
+      "file": "dear_flux_c5_jpg85_jpg30.csv",
+      "sha256": "3cc8f7dd34a2c9ea14c72f9a8099ad516f2068c0cc64c4e2a9a90fbf982a1b11",
+      "rows": 1343,
+      "auroc": 0.873603498542274
+    },
+    {
+      "file": "dear_flux_c6_jpg75_jpg30.csv",
+      "sha256": "e4565d8dc2aabf25823de282e7ec0844f3fb673ccc8ef86d89355b1a4634f554",
+      "rows": 1343,
+      "auroc": 0.8764577259475219
+    },
+    {
+      "file": "dear_r3gan_c0_clean_png.csv",
+      "sha256": "80fe9a40376bf5494e276a8c6382f0f959a2f673e27a450cf3dc4f2f3c80172c",
+      "rows": 6000,
+      "auroc": 0.9792860740740741
+    },
+    {
+      "file": "dear_r3gan_c1_jpg50.csv",
+      "sha256": "5d4009e9d04c3fa2c2477f8d87d94d7beac57b5969511827392dd5aeb21a6feb",
+      "rows": 6000,
+      "auroc": 0.9936028148148148
+    },
+    {
+      "file": "dear_r3gan_c2_jpg30.csv",
+      "sha256": "26fb349c1f02744b9e294804e2c5cbbbb48850e4ecd7de12e1898cc2a6ce69b7",
+      "rows": 6000,
+      "auroc": 0.9955084444444444
+    },
+    {
+      "file": "dear_r3gan_c3_jpg85_jpg50.csv",
+      "sha256": "ad088a664c291c162d96b9a166f8db0e356708694760cc9f1501924c34a915f9",
+      "rows": 6000,
+      "auroc": 0.9916758518518518
+    },
+    {
+      "file": "dear_r3gan_c4_jpg75_jpg50.csv",
+      "sha256": "4d501d7f4910a6e6b5fa762388ed25231ff8892e7f65ac5b37c0b046d3ab11a1",
+      "rows": 6000,
+      "auroc": 0.9980921481481482
+    },
+    {
+      "file": "dear_r3gan_c5_jpg85_jpg30.csv",
+      "sha256": "e1af3150742b7cd8e6f915b52772f0df1ead67894862811903f5efc4986dfb6b",
+      "rows": 6000,
+      "auroc": 0.9930881481481482
+    },
+    {
+      "file": "dear_r3gan_c6_jpg75_jpg30.csv",
+      "sha256": "624d38d5f927ef812e8fe47bb90e4c4cd24edf37a50f7f874c5368c1d40a44b2",
+      "rows": 6000,
+      "auroc": 0.9925188148148149
+    },
+    {
+      "file": "spai_sdxl_c0_clean_png.csv",
+      "sha256": "fd439c44318792f055beee347b7641514348995d200804a654aea57397cef0c8",
+      "rows": 1253,
+      "auroc": 0.841897233201581
+    },
+    {
+      "file": "spai_sdxl_c1_jpg50.csv",
+      "sha256": "f4d907f7f60673f65afae01e02a86992264e4eaf555fe3d75f3dcfd5462bea8b",
+      "rows": 1253,
+      "auroc": 0.6389723320158103
+    },
+    {
+      "file": "spai_sdxl_c2_jpg30.csv",
+      "sha256": "8a065897a96aec84730ca0462cad4269e31e02001c696380f12b9c5a948274e0",
+      "rows": 1253,
+      "auroc": 0.5381541501976285
+    },
+    {
+      "file": "spai_sdxl_c3_jpg85_jpg50.csv",
+      "sha256": "b6184b3b289dde667e43d29b1faf751928a7b0962ada89d035891a06629a7be0",
+      "rows": 1253,
+      "auroc": 0.6300395256916996
+    },
+    {
+      "file": "spai_sdxl_c4_jpg75_jpg50.csv",
+      "sha256": "559311b803cabd870b435f3e1033aa1fe4d7edd85fd76b0a2721ba483fe3cd56",
+      "rows": 1253,
+      "auroc": 0.47245454545454546
+    },
+    {
+      "file": "spai_sdxl_c5_jpg85_jpg30.csv",
+      "sha256": "e10fd7532fb937dbf72d0e957efe8a157281c308989b72cc4de2a2c7f6d28def",
+      "rows": 1253,
+      "auroc": 0.5338458498023715
+    },
+    {
+      "file": "spai_sdxl_c6_jpg75_jpg30.csv",
+      "sha256": "5876f3eafe8facb2923c4df12526138f5b31cc411d40d94d08e08c8ba1516fe4",
+      "rows": 1253,
+      "auroc": 0.5353636363636364
+    },
+    {
+      "file": "spai_flux_c0_clean_png.csv",
+      "sha256": "9d4627ca8ade1896f858c2535e4bc2ce09551588db12da1330792cc4c648faa9",
+      "rows": 1343,
+      "auroc": 0.5766209912536443
+    },
+    {
+      "file": "spai_flux_c1_jpg50.csv",
+      "sha256": "a51b3c0708b60293288bd6c11b16b91daf8cc47b43c78c2115d7c9bc9fc9d246",
+      "rows": 1343,
+      "auroc": 0.4218250728862974
+    },
+    {
+      "file": "spai_flux_c2_jpg30.csv",
+      "sha256": "04da0ab3ce770f186e8d62d17a5df250e2ea05e851bf18ad30a09c7bf4e51bd4",
+      "rows": 1343,
+      "auroc": 0.37695626822157435
+    },
+    {
+      "file": "spai_flux_c3_jpg85_jpg50.csv",
+      "sha256": "a3e7c913a851c594d152d3c352d6f7ec921976a1fa23f13617a8f140ca30623b",
+      "rows": 1343,
+      "auroc": 0.39002040816326533
+    },
+    {
+      "file": "spai_flux_c4_jpg75_jpg50.csv",
+      "sha256": "b1620a93de7f4847508d99f7969fad28ee6a3b17b8493434cfb144cd0dc40aee",
+      "rows": 1343,
+      "auroc": 0.30356851311953353
+    },
+    {
+      "file": "spai_flux_c5_jpg85_jpg30.csv",
+      "sha256": "15caeba3a0d48555cc9bff5e64c40cbccd668f0a262070cf356488d769ab181a",
+      "rows": 1343,
+      "auroc": 0.3482915451895044
+    },
+    {
+      "file": "spai_flux_c6_jpg75_jpg30.csv",
+      "sha256": "4ef5bbde69dbec5270d36db01bfc30cb14a0e3b8ec90592356257bd6f4c41573",
+      "rows": 1343,
+      "auroc": 0.35359183673469385
+    },
+    {
+      "file": "spai_r3gan_c0_clean_png.csv",
+      "sha256": "54eb369aa8fad999c32454f3aa90aacefb157764b24535c0f1c0bd5605c166ee",
+      "rows": 6000,
+      "auroc": 0.9944614814814815
+    },
+    {
+      "file": "spai_r3gan_c1_jpg50.csv",
+      "sha256": "3b3bc33ad01afcc9b6ed4661fc0f444886de531c80dd3e5e130f12059e21db5c",
+      "rows": 6000,
+      "auroc": 0.8965351111111111
+    },
+    {
+      "file": "spai_r3gan_c2_jpg30.csv",
+      "sha256": "d7b2d6ed8f4af03f862f28b79af24d3680f7893698ecb897a5c98ef4dfe52349",
+      "rows": 6000,
+      "auroc": 0.7353285185185185
+    },
+    {
+      "file": "spai_r3gan_c3_jpg85_jpg50.csv",
+      "sha256": "ab1e1fb6e51d4e57f29619b3f4ce74adb7d14e51ab64f21c070b8b564e9a115e",
+      "rows": 6000,
+      "auroc": 0.8839835555555555
+    },
+    {
+      "file": "spai_r3gan_c4_jpg75_jpg50.csv",
+      "sha256": "7b3918c6b6e775f00ec7d600c4ea91e1bfef381dafd8587c05da2689299f8519",
+      "rows": 6000,
+      "auroc": 0.7788608888888889
+    },
+    {
+      "file": "spai_r3gan_c5_jpg85_jpg30.csv",
+      "sha256": "8898cd3579024dcea11686387beff078c0511e65e25b4688c51872b6e6d2e707",
+      "rows": 6000,
+      "auroc": 0.6723757037037037
+    },
+    {
+      "file": "spai_r3gan_c6_jpg75_jpg30.csv",
+      "sha256": "9c8070a877cec641c125594cabb0815e4e63fb0ae2e39ab495afa554f14cd737",
+      "rows": 6000,
+      "auroc": 0.7312917037037037
+    }
+  ]
+}

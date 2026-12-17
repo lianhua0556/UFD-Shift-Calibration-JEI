@@ -1,0 +1,59 @@
+{
+  "protocol": "jei-v22-controlled-single-vs-double-jpeg",
+  "mode": "full",
+  "model": "spai",
+  "datasets": [
+    "sdxl",
+    "flux",
+    "r3gan"
+  ],
+  "conditions": [
+    "c0_clean_png",
+    "c1_jpg50",
+    "c2_jpg30",
+    "c3_jpg85_jpg50",
+    "c4_jpg75_jpg50",
+    "c5_jpg85_jpg30",
+    "c6_jpg75_jpg30"
+  ],
+  "condition_passes": {
+    "c0_clean_png": [],
+    "c1_jpg50": [
+      50
+    ],
+    "c2_jpg30": [
+      30
+    ],
+    "c3_jpg85_jpg50": [
+      85,
+      50
+    ],
+    "c4_jpg75_jpg50": [
+      75,
+      50
+    ],
+    "c5_jpg85_jpg30": [
+      85,
+      30
+    ],
+    "c6_jpg75_jpg30": [
+      75,
+      30
+    ]
+  },
+  "repo_commit": "8ff7b3b6779b4fcb43cf313471d9cb1c62d129a4",
+  "weight_file": "spai.pth",
+  "weight_sha256": "24159f27d7c8c2cd0cb6c4019189eb89ad0874a0d9d15f8dc9afd39ca9648a55",
+  "runner_sha256": "b2e44f9522c73fbbe845db0fa8d2e6458a8ee1f129753ffb9a24b2af40f7fbd6",
+  "exporter_sha256": "a5ec87371b37ee77095c050e87552555fe8c542f91f479af8f2be7169890f369",
+  "selections": {
+    "sdxl": "ea001a57842fce5e49ece4918e95a7c43f72fe6efe4a50c71a5123a8e34e0be1",
+    "flux": "8d0d05861da809f6eb14f2395e331371d97771d631a72dee1f8c9c973221d73f",
+    "r3gan": "81a899c8f624a65b2cc5bf32eff1f1e2227e8d4016f4ad7de91811ce646de8be"
+  },
+  "image_protocol": "Native-PNG subset only; RGB decoded; fixed resolution; fixed Pillow libjpeg encoder and default 4:2:0 chroma subsampling across all 7 conditions (C0-C6)",
+  "model_protocol": "official spai.yaml; pre-sigmoid logit exporter; image batch 1; patch batch 8",
+  "pillow": "10.4.0",
+  "torch": "2.14.1+cu132",
+  "torchvision": "0.29.1+cu132"
+}
