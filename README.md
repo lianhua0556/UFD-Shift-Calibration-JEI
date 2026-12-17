@@ -2,7 +2,7 @@
 
 Official code, deterministic SHA-256 image-selection manifests, single-environment pre-sigmoid logits (72 primary cells, 270,000 scores; plus 42 controlled single- vs. double-JPEG files, 120,344 scores), reproducible statistical analysis scripts, and publication figure generation scripts accompanying our *Journal of Electronic Imaging (JEI)* manuscript.
 
-> **Third-party dataset notice:** This repository contains **no raw third-party images** and no redistributed pretrained weights. All evaluation collections originate from third-party public or provider-authorized datasets (AIGIBench, ITW-SM, CNNDetection/ProGAN, OpenFake, and X-AIGD). Deterministic SHA-256 manifests (`manifests/*.csv`) and raw per-image pre-sigmoid logits (`data/`) are provided so all primary 72-cell, 42-file single- vs. double-JPEG, and aligned 6-head CLIP (R3GAN/ITW-SM) metrics, confidence intervals, and figures in the manuscript can be reproduced directly without re-downloading images. Historical two-seed secondary sensitivity checks on X-AIGD and OpenFake (Supplementary Sec. S5, Tables S8–S9) are archived as consolidated summary tables in the Supplementary Material PDF alongside their evaluation scripts in `code/clip_and_secondary/`; per-image OpenFake and X-AIGD score files are not bundled in `data/`.
+> **Third-party dataset notice:** This repository contains **no raw third-party images** and no redistributed pretrained weights. All evaluation collections originate from third-party public or provider-authorized datasets (AIGIBench, ITW-SM, CNNDetection/ProGAN, OpenFake, and X-AIGD). Deterministic SHA-256 manifests (`manifests/*.csv`) and raw per-image pre-sigmoid logits (`data/`) are provided so all primary 72-cell, 42-file single- vs. double-JPEG, and aligned 6-head CLIP (R3GAN/ITW-SM) metrics, confidence intervals, and figures in the manuscript can be reproduced directly without re-downloading images. Historical two-seed secondary sensitivity checks on X-AIGD and OpenFake (Sec. S5, Tables S8–S9) are archived as consolidated summary tables in `docs/Supplementary_Material.pdf` alongside their evaluation scripts in `code/clip_and_secondary/`; per-image OpenFake and X-AIGD score files are not bundled in `data/`.
 
 ---
 
@@ -35,8 +35,10 @@ Official code, deterministic SHA-256 image-selection manifests, single-environme
 │   │   └── *_metadata.json      # Pinned repo commits and checkpoint SHA-256 digests
 │   ├── double_jpeg_v22/         # 42 controlled single- vs. double-JPEG logit CSVs (120,344 logits)
 │   └── clip_6head/              # Aligned 6-head CLIP-BCE predictions on R3GAN & ITW-SM (Clean & JPEG50)
-├── results/                     # Consolidated summary CSVs corresponding to manuscript & supplement tables
-└── figures/                     # Main-text vector PDFs (figure1_v28.pdf..figure6_v28.pdf), PGFPlots sources, and figure source CSVs
+├── results/                     # Consolidated summary CSVs corresponding to manuscript & archived supplementary tables
+├── figures/                     # Main-text vector PDFs (figure1_v28.pdf..figure6_v28.pdf), PGFPlots sources, and figure source CSVs
+└── docs/
+    └── Supplementary_Material.pdf  # Complete supplementary tables and figures (Tables S1–S9, Figs. S1–S2)
 ```
 
 ---
@@ -69,7 +71,7 @@ These scripts read directly from `data/logits_72cell/`, `data/double_jpeg_v22/`,
 | Fig. 6, Table 10, Tables S4–S7 (Controlled single- vs. double-JPEG ablation & exploratory fixed-Q50 check) | `check_thresholds.py` (Table S6); `data/double_jpeg_v22/` | `data/double_jpeg_v22/*.csv` |
 | Sec. 3.3 archived score-precision saturation audit (`0.9570` → `0.8719`) | Archived audit CSV | `S43_score_precision.csv` (with `S40_rankings.csv`–`S42_paired_differences.csv`) |
 | Supplementary Sec. S1 (Figs. S1–S2, Table S1: Frozen-CLIP hinge ablation on R3GAN & ITW-SM) | `code/clip_and_secondary/*` | `figures/figure_source_aggregate.csv`, `data/clip_6head/` |
-| Supplementary Sec. S5 (Tables S8–S9: Historical X-AIGD & OpenFake two-seed checks) | `code/clip_and_secondary/*` (evaluation scripts) | Consolidated historical summary tables in Supplementary PDF (no per-image X-AIGD/OpenFake scores in `data/`) |
+| Supplementary Sec. S5 (Tables S8–S9: Historical X-AIGD & OpenFake two-seed checks) | `code/clip_and_secondary/*` (evaluation scripts) | Consolidated historical summary tables in `docs/Supplementary_Material.pdf` (no per-image X-AIGD/OpenFake scores in `data/`) |
 
 ### Naming Note on Simulated Quality-Stratified Thresholding
 
